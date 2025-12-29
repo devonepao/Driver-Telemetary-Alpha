@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leisure Driving Pact 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .font-mono {
+            font-family: 'Courier Prime', monospace;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Custom scrollbar for mobile sleekness */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        .progress-bar-fill {
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-4 sm:p-8">
+
+    <!-- Header / Seal -->
+    <header class="w-full max-w-md text-center mb-8 animate-fade-in">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 mb-4 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+            <i data-lucide="scroll-text" class="w-8 h-8 text-emerald-400"></i>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white mb-1 uppercase">Official Contract</h1>
+        <p class="text-slate-400 text-sm font-mono tracking-widest">REF: LEISURE-DRIVING-2026</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md space-y-6">
+
+        <!-- The Proposition Card -->
+        <section class="glass-panel rounded-2xl p-6 shadow-xl border-l-4 border-emerald-500 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i data-lucide="car" class="w-24 h-24"></i>
+            </div>
+            <h2 class="text-emerald-400 font-bold text-xs uppercase tracking-widest mb-2 font-mono">The Primary Wager</h2>
+            <p class="text-xl font-semibold leading-tight mb-4">
+                <span class="text-white">Ultrahuman</span> asserts his individual driving distance and place visited by self driving will exceed the individual distance of <span class="text-white">Terminal God</span> & <span class="text-white">Pikachu</span>.
+            </p>
+            <div class="flex items-center gap-2 text-xs text-slate-400 font-mono bg-slate-800/50 p-2 rounded">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400"></i>
+                <span>Condition: Maximum distance driven by any individual in car.</span>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="bg-slate-800 rounded-xl p-5 flex items-center justify-between border border-slate-700">
+            <div>
+                <span class="block text-slate-500 text-xs font-mono uppercase mb-1">Start Date</span>
+                <span class="font-bold text-white">01 FEB 2026</span>
+            </div>
+            <div class="h-8 w-px bg-slate-600"></div>
+            <div class="text-right">
+                <span class="block text-slate-500 text-xs font-mono uppercase mb-1">End Date</span>
+                <span class="font-bold text-white">31 DEC 2026</span>
+            </div>
+        </section>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-box" class="text-center py-2">
+            <span class="text-slate-500 text-xs uppercase tracking-widest">Time until enforcement</span>
+            <div id="countdown" class="font-mono text-2xl text-emerald-400 font-bold mt-1">Calculating...</div>
+        </div>
+
+        <!-- Dashboard / Telemetry -->
+        <section class="space-y-6 pt-2">
+            <div class="flex items-center justify-between">
+                <h3 class="text-slate-400 font-mono text-sm uppercase tracking-wider ml-1">Live Telemetry</h3>
+                <span class="text-xs text-emerald-500 font-mono flex items-center gap-1">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    SYSTEM READY
+                </span>
+            </div>
+
+            <!-- Comparison Dashboard -->
+            <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 shadow-lg">
+                <h4 class="text-xs text-slate-500 uppercase tracking-widest mb-4 font-mono">Distance Comparison</h4>
+                
+                <!-- Ultrahuman Bar -->
+                <div class="mb-3">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-rose-400 font-bold">Ultrahuman</span>
+                        <span class="text-white font-mono" id="comp-uh-val">0 km</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div id="comp-uh-bar" class="progress-bar-fill h-full bg-rose-500 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Terminal God Bar -->
+                <div class="mb-3">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-red-400 font-bold">Terminal God</span>
+                        <span class="text-white font-mono" id="comp-tg-val">0 km</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div id="comp-tg-bar" class="progress-bar-fill h-full bg-red-600 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Pikachu Bar -->
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-indigo-400 font-bold">Pikachu</span>
+                        <span class="text-white font-mono" id="comp-pk-val">0 km</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div id="comp-pk-bar" class="progress-bar-fill h-full bg-indigo-500 w-0"></div>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Ultrahuman Stats & Logs -->
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-rose-500/20 p-2 rounded text-rose-400">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-bold text-white">Ultrahuman</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-3">
+                    <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Distance</span>
+                        <span class="text-xl font-mono text-white font-bold"><span id="uh-dist">0</span> <span class="text-xs text-slate-500">km</span></span>
+                    </div>
+                    <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Places</span>
+                        <span class="text-xl font-mono text-white font-bold" id="uh-places">0</span>
+                    </div>
+                </div>
+                
+                <!-- Log Table -->
+                <div class="mt-4">
+                    <button onclick="toggleLog('uh-logs')" class="w-full text-left text-xs text-slate-400 font-mono hover:text-white flex items-center justify-between p-2 bg-slate-900/50 rounded">
+                        <span>View Trip Log</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                    <div id="uh-logs" class="hidden mt-2 overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="text-slate-500 font-mono border-b border-slate-700">
+                                <tr>
+                                    <th class="py-2 pl-2">Date</th>
+                                    <th class="py-2">Route (Start -> End)</th>
+                                    <th class="py-2 pr-2 text-right">KM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="uh-log-body" class="font-mono">
+                                <!-- JS Injected Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Terminal God Stats & Logs -->
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-red-500/20 p-2 rounded text-red-400">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-bold text-white">Terminal God</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-3">
+                     <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Distance</span>
+                        <span class="text-xl font-mono text-white font-bold"><span id="tg-dist">0</span> <span class="text-xs text-slate-500">km</span></span>
+                    </div>
+                    <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Places</span>
+                        <span class="text-xl font-mono text-white font-bold" id="tg-places">0</span>
+                    </div>
+                </div>
+                <!-- Log Table -->
+                 <div class="mt-4">
+                    <button onclick="toggleLog('tg-logs')" class="w-full text-left text-xs text-slate-400 font-mono hover:text-white flex items-center justify-between p-2 bg-slate-900/50 rounded">
+                        <span>View Trip Log</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                    <div id="tg-logs" class="hidden mt-2 overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="text-slate-500 font-mono border-b border-slate-700">
+                                <tr>
+                                    <th class="py-2 pl-2">Date</th>
+                                    <th class="py-2">Route (Start -> End)</th>
+                                    <th class="py-2 pr-2 text-right">KM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tg-log-body" class="font-mono"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Pikachu Stats & Logs -->
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-indigo-500/20 p-2 rounded text-indigo-400">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-bold text-white">Pikachu</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-3">
+                     <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Distance</span>
+                        <span class="text-xl font-mono text-white font-bold"><span id="pk-dist">0</span> <span class="text-xs text-slate-500">km</span></span>
+                    </div>
+                    <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-700">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Places</span>
+                        <span class="text-xl font-mono text-white font-bold" id="pk-places">0</span>
+                    </div>
+                </div>
+                <!-- Log Table -->
+                 <div class="mt-4">
+                    <button onclick="toggleLog('pk-logs')" class="w-full text-left text-xs text-slate-400 font-mono hover:text-white flex items-center justify-between p-2 bg-slate-900/50 rounded">
+                        <span>View Trip Log</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                    <div id="pk-logs" class="hidden mt-2 overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="text-slate-500 font-mono border-b border-slate-700">
+                                <tr>
+                                    <th class="py-2 pl-2">Date</th>
+                                    <th class="py-2">Route (Start -> End)</th>
+                                    <th class="py-2 pr-2 text-right">KM</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pk-log-body" class="font-mono"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Stakes / Consequences -->
+        <div class="space-y-4 pt-4">
+            <h3 class="text-slate-400 font-mono text-sm uppercase tracking-wider ml-1">The Penalties</h3>
+
+            <!-- Pikachu Card -->
+            <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 flex items-start gap-4 hover:border-indigo-500 transition-colors duration-300">
+                <div class="bg-indigo-500/10 p-3 rounded-lg text-indigo-400">
+                    <i data-lucide="sunrise" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-1">Pikachu</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Must wake up at <span class="text-indigo-300 font-bold">5:00 AM</span> for a month and go for a walk daily.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ultrahuman Card -->
+            <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 flex items-start gap-4 hover:border-rose-500 transition-colors duration-300">
+                <div class="bg-rose-500/10 p-3 rounded-lg text-rose-400">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-1">Ultrahuman</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Forced "Hanging Out" for <span class="text-rose-300 font-bold">10 days</span> (non-consecutive).
+                        <span class="block text-xs text-slate-500 mt-1">Max session: 24 hours each.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- AMA Card -->
+            <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 flex items-start gap-4 hover:border-amber-500 transition-colors duration-300">
+                <div class="bg-amber-500/10 p-3 rounded-lg text-amber-400">
+                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-1">Miya-sama (宮様, みやさま)</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Must read a book recommended by <span class="text-amber-300 font-bold">Ultrahuman</span>.
+                        <span class="block text-xs text-slate-500 mt-1">Requirement: Up to 250 pages.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Terminal God Card -->
+            <div class="bg-slate-900 rounded-xl p-5 border border-slate-800 flex items-start gap-4 hover:border-red-600 transition-colors duration-300">
+                <div class="bg-red-600/10 p-3 rounded-lg text-red-500">
+                    <i data-lucide="scissors" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-1">Terminal God</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Total removal of <span class="text-red-400 font-bold">moustache</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agreement Section -->
+        <section class="pt-8 pb-12">
+            <div class="text-center mb-6">
+                <p class="text-xs text-slate-500 mb-2">BY DIGITAL PRESENCE, PARTIES ACKNOWLEDGE THESE TERMS</p>
+                <div class="flex justify-center gap-2">
+                    <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+                    <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+                    <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+                </div>
+            </div>
+            
+            <button onclick="signContract()" id="signBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2">
+                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                <span>Ratify Contract</span>
+            </button>
+            <p id="signStatus" class="text-center text-emerald-400 text-sm mt-3 hidden font-mono">Contract Ratified & Locked on Blockchain (Simulated)</p>
+        </section>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- STATIC DATA CONFIGURATION ---
+        // Edit the objects below to add trips manually. 
+        // Example: { date: '2026-02-01', start: 'Home', end: 'Work', km: 12.5 }
+        
+        const driverData = {
+            ultrahuman: { 
+                km: 0, 
+                logs: [
+                    // { date: '2026-02-01', start: 'Example City', end: 'Example Place', km: 0 }
+                ] 
+            },
+            terminalgod: { 
+                km: 0, 
+                logs: [] 
+            },
+            pikachu: { 
+                km: 0, 
+                logs: [] 
+            }
+        };
+
+        // Calculate Totals automatically based on logs
+        function calculateTotals() {
+            for (const driver in driverData) {
+                let totalKm = 0;
+                driverData[driver].logs.forEach(log => totalKm += log.km);
+                driverData[driver].km = totalKm;
+            }
+        }
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderDashboard() {
+            calculateTotals(); // Ensure totals are up to date with static logs
+
+            // Update Stats
+            updateDriverStats('ultrahuman', 'uh');
+            updateDriverStats('terminalgod', 'tg');
+            updateDriverStats('pikachu', 'pk');
+
+            // Update Logs
+            renderLogs('ultrahuman', 'uh-log-body');
+            renderLogs('terminalgod', 'tg-log-body');
+            renderLogs('pikachu', 'pk-log-body');
+
+            // Update Comparison Bars
+            const max = Math.max(driverData.ultrahuman.km, driverData.terminalgod.km, driverData.pikachu.km, 100); // Minimum 100 to show bar scale
+            
+            updateBar('comp-uh', driverData.ultrahuman.km, max);
+            updateBar('comp-tg', driverData.terminalgod.km, max);
+            updateBar('comp-pk', driverData.pikachu.km, max);
+        }
+
+        function updateDriverStats(key, prefix) {
+            document.getElementById(`${prefix}-dist`).textContent = driverData[key].km.toFixed(1);
+            document.getElementById(`${prefix}-places`).textContent = driverData[key].logs.length; 
+        }
+
+        function updateBar(prefix, val, max) {
+            const pct = (val / max) * 100;
+            document.getElementById(`${prefix}-val`).textContent = val.toFixed(1) + ' km';
+            document.getElementById(`${prefix}-bar`).style.width = `${pct}%`;
+        }
+
+        function renderLogs(key, tbodyId) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = '';
+            
+            const logs = driverData[key].logs.sort((a, b) => new Date(b.date) - new Date(a.date)); // Newest first
+
+            if (logs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-2 text-center text-slate-600 italic">No trips logged yet.</td></tr>`;
+                return;
+            }
+
+            logs.forEach(log => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-800 last:border-0";
+                tr.innerHTML = `
+                    <td class="py-2 pl-2 text-slate-400">${log.date}</td>
+                    <td class="py-2 text-white">${log.start} <span class="text-slate-600">→</span> ${log.end}</td>
+                    <td class="py-2 pr-2 text-right font-bold text-emerald-400">+${log.km}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- INTERACTION FUNCTIONS ---
+
+        function toggleLog(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // Countdown Logic (Existing)
+        function updateCountdown() {
+            const startDate = new Date('February 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = startDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const countdownEl = document.getElementById('countdown');
+            if (distance < 0) {
+                const endDate = new Date('December 31, 2026 23:59:59').getTime();
+                if (now > endDate) {
+                    countdownEl.innerHTML = "CONTRACT CONCLUDED";
+                    countdownEl.classList.remove('text-emerald-400');
+                    countdownEl.classList.add('text-slate-400');
+                } else {
+                    countdownEl.innerHTML = "CONTRACT ACTIVE";
+                    countdownEl.classList.add('animate-pulse');
+                }
+            } else {
+                countdownEl.innerHTML = `${days}d ${hours}h until start`;
+            }
+        }
+
+        // Signing Logic (Existing)
+        function signContract() {
+            const btn = document.getElementById('signBtn');
+            const status = document.getElementById('signStatus');
+            btn.innerHTML = `<i data-lucide="check" class="w-5 h-5"></i> Signed`;
+            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+            btn.classList.add('bg-slate-700', 'cursor-default');
+            btn.disabled = true;
+            lucide.createIcons();
+            status.classList.remove('hidden');
+            status.classList.add('block', 'animate-bounce');
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for(let i=0; i<20; i++) {
+                const el = document.createElement('div');
+                el.innerText = '✍️';
+                el.style.position = 'fixed';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = '-10vh';
+                el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                el.style.transition = 'top 2s ease-in, opacity 2s ease-in';
+                el.style.zIndex = '50';
+                document.body.appendChild(el);
+                setTimeout(() => { el.style.top = '110vh'; el.style.opacity = '0'; }, 100);
+                setTimeout(() => { el.remove(); }, 2100);
+            }
+        }
+
+        // Initial Calls
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        renderDashboard();
+
+    </script>
+</body>
+</html>
